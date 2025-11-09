@@ -23,32 +23,37 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: transparent; /* fully transparent */
+      background: transparent;
       font-family: "Poppins", sans-serif;
     }
 
-    /* Bottom-left container */
+    /* Center vertically, left horizontally */
     .wrapper {
       position: absolute;
-      bottom: 10px;
-      left: 10px;
+      top: 50%;
+      left: 10px; /* left alignment */
+      transform: translateY(-50%); /* vertical centering */
       display: flex;
       flex-direction: column; /* stack text above icons */
-      align-items: flex-start;
-      gap: 6px;
-      z-index: 10;
+      align-items: flex-start; /* keep left-aligned */
+      gap: 4px; /* reduced space between text and icons */
+      padding-right: 10px; /* padding to prevent overflow */
+      max-width: 95vw; /* responsive max width */
     }
 
     .text-label {
-      color: #d40000; /* red text */
-      font-size: 0.85em; /* smaller font */
+      color: #000000;
+      font-size: 0.85em;
       font-weight: 500;
-      white-space: nowrap;
+      font-style: italic;
+      word-wrap: break-word; /* wrap long text */
+      max-width: 100%;
     }
 
     .icons {
       display: flex;
       gap: 12px;
+      flex-wrap: wrap; /* wrap icons if necessary */
     }
 
     .social {
@@ -57,19 +62,32 @@
     }
 
     .icon {
-      font-size: 1.3em; /* smaller icon size */
-      color: #d40000; /* default icon color */
+      font-size: 1.3em;
+      color: #d40000;
       transition: color 0.3s ease;
     }
 
     .social:hover .icon {
-      color: #7a7a7a; /* hover color */
+      color: #7a7a7a;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 500px) {
+      .text-label {
+        font-size: 0.75em;
+      }
+      .icon {
+        font-size: 1.1em;
+      }
+      .icons {
+        gap: 8px;
+      }
     }
   </style>
 </head>
 
 <body>
-  <!-- Bottom-left text + social icons -->
+  <!-- Left-aligned, vertically centered text + social icons -->
   <div class="wrapper">
     <span class="text-label">New Classical Music Composer, Pianist, & Digital Creator</span>
     <div class="icons">
